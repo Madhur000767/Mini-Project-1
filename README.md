@@ -1,12 +1,17 @@
-# RetainIQ – Predictive Customer Retention Engine (React + FastAPI)
+# RetainIQ – Predictive Customer Retention Engine
 
-RetainIQ is an enterprise-grade Machine Learning web application and predictive customer retention engine migrated to a modern **React (Vite) + FastAPI (Uvicorn)** stack, combining:
-1. **Customer Lifetime Value (CLV) Prediction** (predicting future 6-month revenue via Random Forest regression)
-2. **Customer Churn Risk Prediction** (calibrated churn probability via Random Forest classification)
-3. **Behavioral Action Engine** (prescribing personalized, ROI-optimized retention strategies)
-4. **SQLite Persistence Layer** (`data/database/retainiq.db` storing scored profiles, segments, actions, and history)
-5. **High-Performance FastAPI Backend** (`backend/` with REST API on port 8000)
-6. **Modern React SaaS Dashboard** (`frontend/` built with Tailwind CSS, Lucide icons, and Recharts on port 5173)
+**Construction of an Enterprise Business Management Analysis Framework Using Artificial Intelligence**
+
+RetainIQ is an enterprise-grade Machine Learning application built using **React (Vite) + FastAPI (Uvicorn)**. It helps businesses predict customer churn, estimate future customer value, and recommend personalized retention strategies.
+
+## Key Features
+
+1. **Customer Lifetime Value (CLV) Prediction** – Predicts future six-month customer revenue using a trained Random Forest regression model.
+2. **Customer Churn Risk Prediction** – Estimates customer churn probability using a trained classification model.
+3. **Behavioral Action Engine** – Recommends personalized retention strategies based on customer behavior and predicted risk.
+4. **SQLite Persistence Layer** – Stores customer profiles, segments, actions, and prediction history.
+5. **FastAPI Backend** – Provides REST APIs for predictions, customer data, dashboards, and history.
+6. **React Dashboard** – Provides an interactive interface with analytics, customer insights, and batch scoring.
 
 ---
 
@@ -15,104 +20,165 @@ RetainIQ is an enterprise-grade Machine Learning web application and predictive 
 ```text
 MINI Project/
 │
-├── backend/                       # FastAPI REST API Backend (Port 8000)
-│   ├── main.py                    # App entry point, CORS, lifespan model warmup
+├── backend/
+│   ├── main.py
 │   ├── routes/
-│   │   ├── health.py              # GET /api/health
-│   │   ├── dashboard.py           # GET /api/dashboard
-│   │   ├── customers.py           # GET /api/customers, GET /api/customers/{id}
-│   │   ├── predict.py             # POST /api/predict, POST /api/batch-predict
-│   │   └── history.py             # GET /api/history
+│   │   ├── health.py
+│   │   ├── dashboard.py
+│   │   ├── customers.py
+│   │   ├── predict.py
+│   │   ├── history.py
+│   │   ├── auth.py
+│   │   └── groq_ai.py
 │   └── services/
-│       └── engine_service.py      # Singleton orchestrating ML models & SQLite
+│       ├── auth_service.py
+│       ├── data_normalizer.py
+│       ├── engine_service.py
+│       └── groq_service.py
 │
-├── frontend/                      # React + Vite SaaS Frontend (Port 5173)
+├── frontend/
 │   ├── package.json
-│   ├── vite.config.js             # Vite config with /api proxy to FastAPI
-│   ├── tailwind.config.js
-│   ├── src/
-│   │   ├── main.jsx
-│   │   ├── App.jsx                # Layout, header, and page navigation router
-│   │   ├── index.css
-│   │   ├── services/
-│   │   │   └── api.js             # Reusable async API client
-│   │   ├── components/
-│   │   │   ├── Sidebar.jsx        # Dark theme sidebar with icons
-│   │   │   ├── Header.jsx         # Live status pill & title bar
-│   │   │   ├── MetricCard.jsx     # Modern SaaS KPI metric cards
-│   │   │   └── SegmentBadge.jsx   # Color-coded segment badges
-│   │   └── pages/
-│   │       ├── Dashboard.jsx      # Page 1: Executive Analytics, Donut & Bar Charts
-│   │       ├── CustomerLookup.jsx # Page 2: Customer 360°, Actions & Signals
-│   │       ├── CustomerSimulation.jsx # Page 3: What-If Sandbox (Read-only)
-│   │       ├── BatchScoring.jsx   # Page 4: Bulk CSV Scoring & Export
-│   │       └── PredictionHistory.jsx # Page 5: SQLite Audit Log & Filtering
+│   ├── vite.config.js
+│   └── src/
+│       ├── App.jsx
+│       ├── main.jsx
+│       ├── components/
+│       ├── context/
+│       ├── pages/
+│       └── services/
 │
-├── data/
-│   ├── raw/                       # Raw transactions (Online Retail.xlsx)
-│   ├── processed/                 # Cleaned transactions and RFM feature matrices
-│   └── database/                  # SQLite database (retainiq.db)
+├── models/
+│   └── .gitkeep
 │
-├── models/                        # Serialized ML models (.joblib)
-│   ├── churn_model.joblib
-│   └── clv_model.joblib
-│
-├── src/                           # Original ML Source Code (Preserved intact)
+├── src/
 │   ├── churn_model.py
 │   ├── clv_model.py
 │   ├── action_engine.py
 │   ├── database.py
 │   └── integration.py
 │
-├── app/                           # Legacy Streamlit Web Application (Preserved)
-├── tests/                         # Pytest & direct route testing suite
+├── data/                 # Local data and database (not committed)
+├── app/                  # Legacy Streamlit application
+├── scripts/
+├── tests/
+├── requirements.txt
 └── README.md
 ```
 
----
+## 2. Technologies Used
 
-## 2. Fast Setup & Local Run Instructions
+| Component | Technology |
+|---|---|
+| Frontend | React.js, Vite |
+| Styling | Tailwind CSS |
+| Backend | Python, FastAPI |
+| Machine Learning | Scikit-learn |
+| Data Processing | Pandas, NumPy |
+| Database | SQLite |
+| AI Integration | Groq API |
+| Testing | Pytest |
+| Version Control | Git and GitHub |
 
-To run the complete React + FastAPI web application, open two separate terminal tabs inside the project folder:
+## 3. Local Setup and Run Instructions
 
-### Terminal 1: Start FastAPI Backend (Port 8000)
-```powershell
-python -m uvicorn backend.main:app --port 8000 --reload
+### Prerequisites
+
+- Python installed
+- Node.js and npm installed
+- Git installed
+
+### Step 1: Clone the repository
+
+```bash
+git clone https://github.com/Madhur000767/Mini-Project-1.git
+cd Mini-Project-1
 ```
-* **API Documentation & Swagger UI:** [http://localhost:8000/docs](http://localhost:8000/docs)
-* **API Health Endpoint:** [http://localhost:8000/api/health](http://localhost:8000/api/health)
 
-### Terminal 2: Start React Frontend (Port 5173)
+### Step 2: Install Python dependencies
+
+```powershell
+py -m pip install -r requirements.txt
+```
+
+### Step 3: Configure environment variables
+
+Create a `.env` file in the project root and configure:
+
+```env
+GROQ_API_KEY=your_groq_api_key
+JWT_SECRET_KEY=your_secure_random_secret
+JWT_ALGORITHM=HS256
+JWT_EXPIRE_MINUTES=1440
+```
+
+Never upload your actual `.env` file or API keys to GitHub.
+
+### Step 4: Start the FastAPI backend
+
+Open the first terminal in the project root:
+
+```powershell
+py -m uvicorn backend.main:app --port 8000 --reload
+```
+
+Backend API documentation:
+
+- Swagger UI: http://localhost:8000/docs
+- Health Check: http://localhost:8000/api/health
+
+### Step 5: Start the React frontend
+
+Open a second terminal:
+
 ```powershell
 cd frontend
+npm install
 npm run dev
 ```
-* **Web Application:** [http://localhost:5173](http://localhost:5173)
 
----
+Frontend URL:
 
-## 3. FastAPI REST Endpoints
+http://localhost:5173
+
+## 4. FastAPI REST Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
-| `GET` | `/api/health` | Service health status and loaded model metadata |
-| `GET` | `/api/dashboard` | Portfolio summary metrics, segmentation donut, and CLV/churn distribution |
-| `GET` | `/api/customers` | Paginated customer list with search & segment filters |
-| `GET` | `/api/customers/{id}` | Customer 360° profile, ML scores, next-best action, and behavioral metrics |
-| `POST` | `/api/predict` | Single customer What-If simulation with trained models (read-only) |
-| `POST` | `/api/batch-predict` | Multipart CSV upload for bulk scoring, segment assignment, and export |
-| `GET` | `/api/history` | Paginated SQLite audit trail and scoring history |
+| GET | `/api/health` | Backend and model health status |
+| GET | `/api/dashboard` | Dashboard summary and analytics |
+| GET | `/api/customers` | Customer listing and filtering |
+| GET | `/api/customers/{id}` | Individual customer profile |
+| POST | `/api/predict` | Customer prediction and simulation |
+| POST | `/api/batch-predict` | Bulk customer CSV scoring |
+| GET | `/api/history` | Prediction history |
+ 
+Authentication and AI-related endpoints are also available through the backend routes.
+
+## 5. Automated Testing
+
+Run the tests from the project root:
+
+```powershell
+py -m pytest -v
+```
+
+For individual test modules:
+
+```powershell
+py -m pytest tests/test_action_engine.py tests/test_database.py tests/test_data_processing.py tests/test_model_inference.py tests/test_integration.py -v
+```
+
+## 6. Important Notes
+
+- Trained model files (`.joblib`), customer datasets, SQLite databases, and environment secrets are excluded from Git commits.
+- The trained model artifacts and required data must be configured separately when setting up the application on another machine or deploying it.
+- A valid Groq API key is required for Groq-powered AI features.
+- The application currently supports local development using separate React and FastAPI servers.
+
+## 7. Project Repository
+
+GitHub: https://github.com/Madhur000767/Mini-Project-1
 
 ---
 
-## 4. Automated Testing
-
-To run the complete automated test suite (verifying models, database, and all API route logic):
-
-```powershell
-# Run ML & database unit tests
-python -m pytest tests/test_action_engine.py tests/test_database.py tests/test_data_processing.py tests/test_model_inference.py tests/test_integration.py -v
-
-# Run FastAPI API logic verification
-python tests/test_api_direct.py
-```
+**RetainIQ – Turning Customer Data into Predictive Insights and Smarter Retention Decisions.**
