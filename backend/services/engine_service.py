@@ -33,12 +33,16 @@ class EngineService:
     _instance = None
 
     def __init__(self):
-        self.db_manager = DatabaseManager(db_path=PROJECT_ROOT / "data" / "database" / "retainiq.db")
+        default_db_path = PROJECT_ROOT / "data" / "database" / "retainiq.db"
+        self.db_path = Path(os.getenv("DATABASE_PATH", str(default_db_path)))
+
+        self.db_manager = DatabaseManager(db_path=self.db_path)
         self.groq_service = get_groq_service()
+
         self.engine = RetainIQEngine(
             churn_model_path=str(PROJECT_ROOT / "models" / "churn_model.joblib"),
             clv_model_path=str(PROJECT_ROOT / "models" / "clv_model.joblib"),
-            db_path=str(PROJECT_ROOT / "data" / "database" / "retainiq.db")
+            db_path=str(self.db_path)
         )
         # Load snapshot features for deep customer lookups & medians
         snapshot_path = PROJECT_ROOT / "data" / "processed" / "customer_features_snapshot.csv"
