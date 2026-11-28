@@ -1,0 +1,59 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+
+# Data and Models
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/database/*.db
+models/*.joblib
+!models/.gitkeep
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Streamlit config/cache
+.streamlit/
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Frontend dependencies and builds
+node_modules/
+frontend/node_modules/
+frontend/dist/
+dist/
+
+# All database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Customer and training data
+data/*.csv
+data/raw/
+data/processed/
+data/database/
+
+# Python environments
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Logs
+*.log
